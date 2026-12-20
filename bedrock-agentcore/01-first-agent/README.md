@@ -21,7 +21,7 @@ The [Strands Agents](https://strandsagents.com/) SDK runs the loop: the model de
 └── tests/             # pytest: SLA/overdue rules, filters, tool registration, CLI indicator
 ```
 
-The model ID and its token prices come from [`../shared/models.json`](../shared/models.json), the one catalog every module uses (see [PLAN.md §4](../PLAN.md#4-conventions)).
+The model ID and its token prices come from [`../shared/models.json`](../shared/models.json)
 
 `tickets.py` uses the same field names and rules as the legacy Ticket API (`backend/src/domain.mjs`):
 
@@ -72,7 +72,7 @@ python3 -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install --no-cache-dir -r requirements-dev.txt
 
-export AWS_REGION=ap-southeast-1
+export REGION=ap-southeast-1
 python agent.py
 ```
 
@@ -166,7 +166,7 @@ python3 -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install --no-cache-dir -r requirements-dev.txt   # fresh download of the pinned versions
 python -m pytest -q tests                            # check the install before chatting
-AWS_REGION=ap-southeast-1 python agent.py
+REGION=ap-southeast-1 python agent.py
 ```
 
 `--no-cache-dir` makes pip download the pinned packages again instead of reusing its local cache. To also clear pip's cache for every project on your machine, run `pip cache purge` (optional).
@@ -182,5 +182,3 @@ AWS_REGION=ap-southeast-1 python agent.py
 | Anonymous user | AgentCore **Identity** (Viet Tran signs in) | 06 |
 | "Never do X" rules the model may ignore | AgentCore **Policy** | 07 |
 | API access only | AgentCore **Browser** operating the legacy web UI | 08 |
-
-Next: [Module 02 — Runtime](../02-runtime/README.md). The full roadmap is in [PLAN.md](../PLAN.md).

@@ -24,7 +24,7 @@ all modules). After each answer the CLI prints token in/out, latency and the
 estimated price of that prompt.
 
 Run:
-    export AWS_REGION=ap-southeast-1
+    export REGION=ap-southeast-1
     python agent.py
 """
 
@@ -55,7 +55,7 @@ logging.getLogger("strands").setLevel(logging.WARNING)
 logging.getLogger("botocore").setLevel(logging.WARNING)
 logger = logging.getLogger("onex")
 
-REGION = os.environ.get("AWS_REGION", "ap-southeast-1")
+REGION = os.environ.get("REGION", "ap-southeast-1")
 # A global cross-Region inference profile callable from ap-southeast-1.
 # List alternatives with: aws bedrock list-inference-profiles --region ap-southeast-1 --output table
 """
