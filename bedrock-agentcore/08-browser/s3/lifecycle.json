@@ -1,0 +1,38 @@
+{
+  "Rules": [
+    {
+      "ID": "recordings-7-days",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "recordings/"
+      },
+      "Expiration": {
+        "Days": 7
+      },
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 1
+      }
+    },
+    {
+      "ID": "screenshots-1-day",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "screenshots/"
+      },
+      "Expiration": {
+        "Days": 1
+      },
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 1
+      }
+    },
+    {
+      "ID": "abort-incomplete-uploads",
+      "Status": "Enabled",
+      "Filter": {},
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+      }
+    }
+  ]
+}

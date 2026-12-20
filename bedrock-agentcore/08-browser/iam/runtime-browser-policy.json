@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UseTheTicketAppBrowserOnly",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:StartBrowserSession",
+        "bedrock-agentcore:GetBrowserSession",
+        "bedrock-agentcore:StopBrowserSession",
+        "bedrock-agentcore:ConnectBrowserAutomationStream",
+        "bedrock-agentcore:GetBrowser"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:browser-custom/${BROWSER_ID}"
+    },
+    {
+      "Sid": "WriteAndShareScreenshots",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::${RECORDINGS_BUCKET}/screenshots/*"
+    }
+  ]
+}

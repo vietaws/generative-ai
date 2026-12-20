@@ -1,0 +1,481 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Serverless Vietnamese ticket management demo
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: ticket-demo
+    AllowedPattern: '^[a-z][a-z0-9-]{1,30}[a-z0-9]$'
+    Description: Prefix for named resources
+  QuickRedirectUrls:
+    Type: CommaDelimitedList
+    Default: https://localhost/quick-placeholder
+    Description: OAuth redirect URLs copied from each Quick account's Custom OAuth app form
+  OneXUiUrls:
+    Type: CommaDelimitedList
+    Default: http://localhost:8000/
+    Description: OneX UI origins with a trailing slash (sign-in callback and sign-out URLs of the onex-ui client)
+  OneXConnectorCallbackUrls:
+    Type: CommaDelimitedList
+    Default: https://localhost/onex-placeholder
+    Description: callbackUrl of the AgentCore Identity credential provider onex-user-connector
+
+Resources:
+  TicketsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: ticketId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ticketId
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  CountersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: name
+          AttributeType: S
+      KeySchema:
+        - AttributeName: name
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub '${ProjectName}-users'
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      UsernameConfiguration:
+        CaseSensitive: false
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      DeletionProtection: INACTIVE
+
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Sub '${ProjectName}-${AWS::AccountId}'
+      ManagedLoginVersion: 1
+      UserPoolId: !Ref UserPool
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub '${ProjectName}-web'
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+
+  QuickUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub '${ProjectName}-quick'
+      UserPoolId: !Ref UserPool
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows:
+        - code
+      AllowedOAuthScopes:
+        - openid
+        - email
+        - profile
+      SupportedIdentityProviders:
+        - COGNITO
+      CallbackURLs: !Ref QuickRedirectUrls
+      LogoutURLs: !Ref QuickRedirectUrls
+      ExplicitAuthFlows:
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+      EnableTokenRevocation: true
+
+  # OneX Agent (bedrock-agentcore/04-gateway). AgentCore Gateway calls the
+  # Ticket API as OneX Agent with a client credentials (M2M) token of this
+  # confidential client. The scope is checked by the Lambda router, not by
+  # route authorizationScopes, so web and Quick tokens are unaffected.
+  TicketApiResourceServer:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Properties:
+      UserPoolId: !Ref UserPool
+      Identifier: ticket-api
+      Name: !Sub '${ProjectName}-ticket-api'
+      Scopes:
+        - ScopeName: tickets
+          ScopeDescription: Read, create and update tickets as OneX Agent
+
+  OneXConnectorClient:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: TicketApiResourceServer
+    Properties:
+      ClientName: !Sub '${ProjectName}-onex-connector'
+      UserPoolId: !Ref UserPool
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows:
+        - client_credentials
+      AllowedOAuthScopes:
+        - ticket-api/tickets
+      SupportedIdentityProviders:
+        - COGNITO
+      ExplicitAuthFlows:
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+      EnableTokenRevocation: true
+
+  # OneX Agent module 06 (bedrock-agentcore/06-identity). AgentCore Gateway
+  # calls the Ticket API with the signed-in user's own token: each user
+  # connects OneX to the Ticket App once (authorization code grant), and
+  # AgentCore Identity keeps the token per user in its token vault. Cognito
+  # does not allow client_credentials next to code in one client, so this is
+  # a second confidential client next to OneXConnectorClient (module 04).
+  OneXUserConnectorClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub '${ProjectName}-onex-user-connector'
+      UserPoolId: !Ref UserPool
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows:
+        - code
+      AllowedOAuthScopes:
+        - openid
+        - email
+      SupportedIdentityProviders:
+        - COGNITO
+      CallbackURLs: !Ref OneXConnectorCallbackUrls
+      ExplicitAuthFlows:
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+      EnableTokenRevocation: true
+
+  # OneX UI sign-in (public SPA client, authorization code + PKCE). Its
+  # tokens go to AgentCore Runtime and Gateway (inbound JWT). Module 08 (L7):
+  # the OneX Browser tools load the user's ID token of this client into the
+  # Ticket App website in AgentCore Browser, so the client is also in the API
+  # authorizer audience, and the API records channel onex, source agent.
+  OneXUiClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub '${ProjectName}-onex-ui'
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows:
+        - code
+      AllowedOAuthScopes:
+        - openid
+        - email
+        - profile
+      SupportedIdentityProviders:
+        - COGNITO
+      CallbackURLs: !Ref OneXUiUrls
+      LogoutURLs: !Ref OneXUiUrls
+      ExplicitAuthFlows:
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 1
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+      EnableTokenRevocation: true
+
+  AmplifyApp:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: !Sub '${ProjectName}-web'
+      Platform: WEB
+      EnableBranchAutoDeletion: false
+
+  AmplifyBranch:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt AmplifyApp.AppId
+      BranchName: main
+      EnableAutoBuild: false
+      Stage: PRODUCTION
+
+  TicketsFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ProjectName}-api'
+      RetentionInDays: 7
+
+  TicketsFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: TicketApiAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:Scan
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                Resource: !GetAtt TicketsTable.Arn
+              - Effect: Allow
+                Action:
+                  - dynamodb:UpdateItem
+                Resource: !GetAtt CountersTable.Arn
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub '${TicketsFunctionLogGroup.Arn}:*'
+              - Effect: Allow
+                Action:
+                  - cognito-idp:DescribeUserPoolClient
+                  - cognito-idp:AdminGetUser
+                Resource: !GetAtt UserPool.Arn
+
+  TicketsFunction:
+    Type: AWS::Lambda::Function
+    Metadata:
+      cfn-lint:
+        config:
+          ignore_checks:
+            - W3002
+    Properties:
+      FunctionName: !Sub '${ProjectName}-api'
+      Runtime: nodejs26.x
+      Architectures:
+        - arm64
+      Handler: index.handler
+      Code: ../backend/src
+      MemorySize: 256
+      Timeout: 10
+      Role: !GetAtt TicketsFunctionRole.Arn
+      Environment:
+        Variables:
+          TICKETS_TABLE: !Ref TicketsTable
+          COUNTERS_TABLE: !Ref CountersTable
+          WEB_CLIENT_ID: !Ref UserPoolClient
+          QUICK_CLIENT_ID: !Ref QuickUserPoolClient
+          QUICK_USER_POOL_ID: !Ref UserPool
+          QUICK_API_URL: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+          COGNITO_DOMAIN_URL: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com'
+          OAUTH_AUTHORIZE_URL: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com/oauth2/authorize'
+          OAUTH_TOKEN_URL: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com/oauth2/token'
+          QUICK_REDIRECT_URLS: !Join [',', !Ref QuickRedirectUrls]
+          ONEX_CONNECTOR_CLIENT_ID: !Ref OneXConnectorClient
+          ONEX_AGENT_SCOPE: ticket-api/tickets
+          ONEX_USER_CONNECTOR_CLIENT_ID: !Ref OneXUserConnectorClient
+          ONEX_UI_CLIENT_ID: !Ref OneXUiClient
+          USER_POOL_ID: !Ref UserPool
+      LoggingConfig:
+        LogGroup: !Ref TicketsFunctionLogGroup
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${ProjectName}-api'
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - PATCH
+          - OPTIONS
+        AllowHeaders:
+          - authorization
+          - content-type
+        MaxAge: 600
+
+  JwtAuthorizer:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref HttpApi
+      Name: CognitoJwt
+      AuthorizerType: JWT
+      IdentitySource:
+        - '$request.header.Authorization'
+      JwtConfiguration:
+        Audience:
+          - !Ref UserPoolClient
+          - !Ref QuickUserPoolClient
+          - !Ref OneXConnectorClient
+          - !Ref OneXUserConnectorClient
+          - !Ref OneXUiClient
+        Issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}'
+
+  LambdaIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt TicketsFunction.Arn
+      IntegrationMethod: POST
+      PayloadFormatVersion: '2.0'
+
+  GetTicketsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /tickets
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub 'integrations/${LambdaIntegration}'
+
+  PostTicketsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: POST /tickets
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub 'integrations/${LambdaIntegration}'
+
+  GetTicketRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /tickets/{id}
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub 'integrations/${LambdaIntegration}'
+
+  PatchTicketRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: PATCH /tickets/{id}
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub 'integrations/${LambdaIntegration}'
+
+  GetQuickConfigRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /quick/config
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub 'integrations/${LambdaIntegration}'
+
+  GetQuickOpenApiRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /quick/openapi.json
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub 'integrations/${LambdaIntegration}'
+
+  GetQuickConfigSecretRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /quick/config/secret
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub 'integrations/${LambdaIntegration}'
+
+  DefaultStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 20
+
+  ApiInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref TicketsFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*'
+
+Outputs:
+  Region:
+    Value: !Ref AWS::Region
+  ApiUrl:
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref UserPoolClient
+  CognitoDomainUrl:
+    Value: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com'
+  OAuthAuthorizeUrl:
+    Value: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com/oauth2/authorize'
+  OAuthTokenUrl:
+    Value: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com/oauth2/token'
+  QuickClientId:
+    Value: !Ref QuickUserPoolClient
+  QuickRedirectUrls:
+    Value: !Join [',', !Ref QuickRedirectUrls]
+  OneXConnectorClientId:
+    Value: !Ref OneXConnectorClient
+  OneXAgentScope:
+    Value: ticket-api/tickets
+  OneXUserConnectorClientId:
+    Value: !Ref OneXUserConnectorClient
+  OneXUiClientId:
+    Value: !Ref OneXUiClient
+  CognitoDiscoveryUrl:
+    Value: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/openid-configuration'
+  TicketsTableName:
+    Value: !Ref TicketsTable
+  CountersTableName:
+    Value: !Ref CountersTable
+  AmplifyAppId:
+    Value: !GetAtt AmplifyApp.AppId
+  AmplifyBranchName:
+    Value: !GetAtt AmplifyBranch.BranchName
+  AmplifyUrl:
+    Value: !Sub 'https://main.${AmplifyApp.DefaultDomain}'

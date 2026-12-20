@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta id="meta-description" name="description" content="">
+    <title></title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <section id="auth-view" class="auth-layout">
+        <div class="auth-intro">
+          <div class="brand-mark" aria-hidden="true">🌱</div>
+          <h1 id="auth-brand"></h1>
+          <p id="auth-subtitle"></p>
+        </div>
+        <div class="auth-card">
+          <h2 id="auth-title"></h2>
+          <p id="auth-message" class="form-message" role="status" aria-live="polite" hidden></p>
+
+          <form id="login-form" class="stack-form">
+            <div class="field">
+              <label id="label-login-email" for="login-email"></label>
+              <input id="login-email" name="email" type="email" autocomplete="username" required>
+            </div>
+            <div class="field">
+              <label id="label-login-password" for="login-password"></label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button id="login-submit" class="button primary" type="submit"></button>
+          </form>
+
+          <form id="register-form" class="stack-form" hidden>
+            <div class="field">
+              <label id="label-register-email" for="register-email"></label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label id="label-register-password" for="register-password"></label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <button id="register-submit" class="button primary" type="submit"></button>
+          </form>
+
+          <form id="verify-form" class="stack-form" hidden>
+            <p id="verify-help" class="muted"></p>
+            <div class="field">
+              <label id="label-verify-code" for="verify-code"></label>
+              <input id="verify-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+            </div>
+            <button id="verify-submit" class="button primary" type="submit"></button>
+            <button id="resend-code" class="button secondary" type="button"></button>
+          </form>
+
+          <p class="auth-switch">
+            <span id="auth-switch-text"></span>
+            <button id="auth-switch-button" class="link-button" type="button"></button>
+          </p>
+        </div>
+      </section>
+
+      <section id="main-view" hidden>
+        <header class="topbar">
+          <div class="topbar-brand">
+            <span class="brand-mark small" aria-hidden="true">🌱</span>
+            <strong id="main-brand"></strong>
+          </div>
+          <div class="user-menu">
+            <span id="user-email" class="user-email"></span>
+            <button id="quick-setup-open" class="button secondary compact" type="button"></button>
+            <button id="sign-out" class="button secondary compact" type="button"></button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div id="ticket-workspace">
+            <section class="page-heading">
+              <div>
+                <h1 id="page-title"></h1>
+                <p id="ticket-count" class="muted"></p>
+              </div>
+              <button id="open-create" class="button primary" type="button"></button>
+            </section>
+
+            <section class="filter-panel" aria-labelledby="filters-title">
+              <h2 id="filters-title" class="sr-only"></h2>
+              <div class="filter-field">
+                <label id="label-filter-category" for="filter-category"></label>
+                <select id="filter-category"></select>
+              </div>
+              <div class="filter-field">
+                <label id="label-filter-status" for="filter-status"></label>
+                <select id="filter-status"></select>
+              </div>
+              <div class="filter-field">
+                <label id="label-filter-priority" for="filter-priority"></label>
+                <select id="filter-priority"></select>
+              </div>
+              <div class="search-field">
+                <label id="label-filter-search" class="sr-only" for="filter-search"></label>
+                <input id="filter-search" type="search">
+              </div>
+              <label class="checkbox-field" for="filter-overdue">
+                <input id="filter-overdue" type="checkbox">
+                <span id="label-filter-overdue"></span>
+              </label>
+              <button id="refresh-tickets" class="button secondary" type="button"></button>
+            </section>
+
+            <p id="list-message" class="form-message" role="status" aria-live="polite" hidden></p>
+            <div id="ticket-list" class="ticket-grid"></div>
+          </div>
+
+          <section id="quick-setup-view" aria-labelledby="quick-setup-title" hidden>
+            <div class="page-heading setup-heading">
+              <div>
+                <button id="quick-setup-back" class="link-button" type="button"></button>
+                <h1 id="quick-setup-title"></h1>
+                <p id="quick-setup-intro" class="muted"></p>
+              </div>
+            </div>
+
+            <p id="quick-setup-message" class="form-message" role="status" aria-live="polite" hidden></p>
+            <p id="quick-setup-error" class="form-message error" role="alert" hidden></p>
+
+            <section class="setup-card" aria-labelledby="quick-config-title">
+              <h2 id="quick-config-title"></h2>
+              <p id="quick-config-note" class="muted"></p>
+              <p id="quick-region-note" class="form-message success"></p>
+
+              <div class="setup-config-grid">
+                <div class="field config-field">
+                  <label id="label-quick-base-url" for="quick-base-url"></label>
+                  <div class="copy-row">
+                    <input id="quick-base-url" type="text" readonly autocomplete="off" spellcheck="false">
+                    <button id="quick-copy-base-url" class="button secondary compact" type="button"></button>
+                  </div>
+                </div>
+                <div class="field config-field">
+                  <label id="label-quick-client-id" for="quick-client-id"></label>
+                  <div class="copy-row">
+                    <input id="quick-client-id" type="text" readonly autocomplete="off" spellcheck="false">
+                    <button id="quick-copy-client-id" class="button secondary compact" type="button"></button>
+                  </div>
+                </div>
+                <div class="field config-field">
+                  <label id="label-quick-domain-url" for="quick-domain-url"></label>
+                  <div class="copy-row">
+                    <input id="quick-domain-url" type="text" readonly autocomplete="off" spellcheck="false">
+                    <button id="quick-copy-domain-url" class="button secondary compact" type="button"></button>
+                  </div>
+                </div>
+                <div class="field config-field">
+                  <label id="label-quick-authorization-url" for="quick-authorization-url"></label>
+                  <div class="copy-row">
+                    <input id="quick-authorization-url" type="text" readonly autocomplete="off" spellcheck="false">
+                    <button id="quick-copy-authorization-url" class="button secondary compact" type="button"></button>
+                  </div>
+                </div>
+                <div class="field config-field">
+                  <label id="label-quick-token-url" for="quick-token-url"></label>
+                  <div class="copy-row">
+                    <input id="quick-token-url" type="text" readonly autocomplete="off" spellcheck="false">
+                    <button id="quick-copy-token-url" class="button secondary compact" type="button"></button>
+                  </div>
+                </div>
+              </div>
+              <button id="quick-config-retry" class="button secondary compact" type="button" hidden></button>
+
+              <div class="checkbox-field public-client">
+                <input id="quick-public-client" type="checkbox" disabled>
+                <div>
+                  <label id="label-quick-public-client" for="quick-public-client"></label>
+                  <p id="quick-public-client-note" class="muted"></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="setup-card" aria-labelledby="quick-redirect-title">
+              <h2 id="quick-redirect-title"></h2>
+              <p id="quick-redirect-note" class="muted"></p>
+              <ol id="quick-redirect-list" class="redirect-list"></ol>
+              <p id="quick-redirect-empty" class="muted" hidden></p>
+              <p id="quick-redirect-placeholder" class="form-message error" hidden></p>
+              <div class="setup-instructions">
+                <h3 id="quick-redirect-how-title"></h3>
+                <p id="quick-redirect-exact"></p>
+                <p id="quick-redirect-owner"></p>
+                <pre class="command"><code>quick/scripts/add-redirect-url.sh '&lt;redirect-url-from-quick&gt;'</code></pre>
+                <p id="quick-redirect-noweb" class="muted"></p>
+              </div>
+            </section>
+
+            <section class="setup-card" aria-labelledby="quick-secret-title">
+              <h2 id="quick-secret-title"></h2>
+              <p id="quick-secret-warning" class="form-message error"></p>
+              <div class="field">
+                <label id="label-quick-secret" for="quick-secret"></label>
+                <input id="quick-secret" type="password" readonly autocomplete="off" spellcheck="false" aria-describedby="quick-secret-help">
+              </div>
+              <p id="quick-secret-help" class="muted"></p>
+              <div class="setup-actions">
+                <button id="quick-secret-reveal" class="button secondary compact" type="button"></button>
+                <button id="quick-secret-copy" class="button secondary compact" type="button"></button>
+                <button id="quick-secret-hide" class="button secondary compact" type="button" hidden></button>
+              </div>
+              <p id="quick-secret-status" class="form-message" role="status" aria-live="polite" hidden></p>
+              <p id="quick-secret-manual" class="form-message error" role="status" aria-live="polite" hidden></p>
+              <div id="quick-secret-unavailable" class="form-message error" hidden>
+                <p id="quick-secret-unavailable-text"></p>
+                <a id="quick-rotation-link" href="#quick-rotation-guidance"></a>
+              </div>
+              <div id="quick-rotation-guidance" class="rotation-guidance">
+                <h3 id="quick-rotation-title"></h3>
+                <p id="quick-rotation-text"></p>
+                <p><code id="quick-rotation-path"></code></p>
+              </div>
+            </section>
+
+            <section class="setup-card" aria-labelledby="quick-download-title">
+              <h2 id="quick-download-title"></h2>
+              <p id="quick-download-note" class="muted"></p>
+              <button id="quick-download" class="button primary" type="button"></button>
+            </section>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <dialog id="create-dialog" aria-labelledby="create-dialog-title">
+      <form id="create-form" class="dialog-form">
+        <header class="dialog-header">
+          <h2 id="create-dialog-title"></h2>
+          <button id="close-create-icon" class="icon-button" type="button">×</button>
+        </header>
+        <div class="dialog-body">
+          <div class="field">
+            <label id="label-create-title" for="create-title"></label>
+            <input id="create-title" name="title" type="text" maxlength="200" required>
+          </div>
+          <div class="field">
+            <label id="label-create-description" for="create-description"></label>
+            <textarea id="create-description" name="description" rows="6" maxlength="5000" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label id="label-create-category" for="create-category"></label>
+              <select id="create-category" name="category" required></select>
+            </div>
+            <div class="field">
+              <label id="label-create-priority" for="create-priority"></label>
+              <select id="create-priority" name="priority" required></select>
+            </div>
+          </div>
+          <p id="create-error" class="form-message error" role="alert" hidden></p>
+        </div>
+        <footer class="dialog-footer">
+          <button id="cancel-create" class="button secondary" type="button"></button>
+          <button id="submit-create" class="button primary" type="submit"></button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="detail-dialog" aria-labelledby="detail-dialog-title">
+      <div class="dialog-form">
+        <header class="dialog-header">
+          <h2 id="detail-dialog-title"></h2>
+          <button id="close-detail-icon" class="icon-button" type="button">×</button>
+        </header>
+        <div class="dialog-body">
+          <div id="detail-fields" class="detail-grid"></div>
+          <form id="update-form" class="stack-form">
+            <div class="field">
+              <label id="label-detail-status" for="detail-status"></label>
+              <select id="detail-status" name="status"></select>
+            </div>
+            <div class="field">
+              <label id="label-detail-note" for="detail-note"></label>
+              <textarea id="detail-note" name="resolverNote" rows="4" maxlength="2000"></textarea>
+            </div>
+            <p id="detail-error" class="form-message error" role="alert" hidden></p>
+            <footer class="dialog-footer detail-actions">
+              <button id="take-ticket" class="button secondary" type="button"></button>
+              <button id="done-ticket" class="button secondary" type="button"></button>
+              <button id="save-ticket" class="button primary" type="submit"></button>
+            </footer>
+          </form>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

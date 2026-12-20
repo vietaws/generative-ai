@@ -1,0 +1,8 @@
+{
+  "URLBlocklist": ["*"],
+  "URLAllowlist": ["${TICKET_APP_URL}", "${TICKET_API_URL}", "about:blank"],
+  "PasswordManagerEnabled": false,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "DownloadRestrictions": 3
+}

@@ -1,0 +1,700 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Ticket App API for OneX Agent",
+    "version": "1.0.0",
+    "description": "Tickets of the company's Ticket App (agriculture and food manufacturing, Vietnam). Used by OneX Agent through AgentCore Gateway. Field names and validation are the same as backend/src/domain.mjs. Authentication is configured on the Gateway target (OAuth client credentials), not in this document."
+  },
+  "servers": [
+    {
+      "url": "${TICKET_API_URL}"
+    }
+  ],
+  "paths": {
+    "/tickets": {
+      "get": {
+        "operationId": "listTickets",
+        "summary": "List tickets, newest first",
+        "description": "Returns tickets sorted by createdAt, newest first. Filters: status and limit only. There is no category, priority or overdue filter; filter the returned items by their category, priority and isOverdue fields. Each item includes the computed isOverdue flag.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only tickets with this status.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "in-progress",
+                "done"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of tickets, 1-100. Omit to get all tickets.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tickets, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ticketId": {
+                            "type": "string",
+                            "description": "TK- plus a zero-padded sequence."
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string",
+                            "enum": [
+                              "technical",
+                              "business",
+                              "account",
+                              "leave",
+                              "device"
+                            ]
+                          },
+                          "priority": {
+                            "type": "string",
+                            "enum": [
+                              "low",
+                              "medium",
+                              "high"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "open",
+                              "in-progress",
+                              "done"
+                            ]
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "dueAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "Response deadline from priority and createdAt."
+                          },
+                          "resolvedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "Present only while status is done."
+                          },
+                          "createdBy": {
+                            "type": "string",
+                            "description": "Creator email, or onex-agent for tickets created by OneX Agent."
+                          },
+                          "updatedBy": {
+                            "type": "string",
+                            "description": "Who made the last change (email, user name or onex-agent). Missing on older tickets."
+                          },
+                          "resolver": {
+                            "type": "string",
+                            "description": "Resolver email or an empty string."
+                          },
+                          "resolverNote": {
+                            "type": "string"
+                          },
+                          "aiSuggestion": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string",
+                            "description": "manual, seed or agent."
+                          },
+                          "channel": {
+                            "type": "string",
+                            "description": "Client used to create the ticket: web, quick, onex or unknown. Missing on older tickets."
+                          },
+                          "updatedChannel": {
+                            "type": "string",
+                            "description": "Client used for the last change."
+                          },
+                          "isOverdue": {
+                            "type": "boolean",
+                            "description": "True when status is not done and dueAt has passed."
+                          }
+                        },
+                        "required": [
+                          "ticketId",
+                          "title",
+                          "description",
+                          "category",
+                          "priority",
+                          "status",
+                          "createdAt",
+                          "updatedAt",
+                          "dueAt",
+                          "createdBy",
+                          "resolver",
+                          "resolverNote",
+                          "aiSuggestion",
+                          "source",
+                          "isOverdue"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. Body: {\"error\": code, \"field\": name}, codes INVALID_JSON, REQUIRED, TOO_LONG, INVALID_ENUM, INVALID_EMAIL, INVALID_LIMIT, UNKNOWN_FIELD, EMPTY_PATCH."
+          },
+          "401": {
+            "description": "The Gateway token was rejected (UNAUTHORIZED)."
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTicket",
+        "summary": "Create a ticket",
+        "description": "Creates a ticket with status open. The server sets ticketId, createdAt, dueAt (createdAt + 4, 24 or 72 hours for high, medium or low priority), createdBy, source and channel. Only call this after the user confirmed a preview of the ticket.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "description": "Short Vietnamese title."
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5000,
+                    "description": "Vietnamese description of the problem or request."
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "technical",
+                      "business",
+                      "account",
+                      "leave",
+                      "device"
+                    ],
+                    "description": "Ticket category, chosen with the company's classification rules."
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ],
+                    "description": "Priority, chosen with the company's priority rules. It cannot be changed later."
+                  }
+                },
+                "required": [
+                  "title",
+                  "description",
+                  "category",
+                  "priority"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The created ticket.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ticketId": {
+                      "type": "string",
+                      "description": "TK- plus a zero-padded sequence."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "technical",
+                        "business",
+                        "account",
+                        "leave",
+                        "device"
+                      ]
+                    },
+                    "priority": {
+                      "type": "string",
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "open",
+                        "in-progress",
+                        "done"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "dueAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Response deadline from priority and createdAt."
+                    },
+                    "resolvedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Present only while status is done."
+                    },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "Creator email, or onex-agent for tickets created by OneX Agent."
+                    },
+                    "updatedBy": {
+                      "type": "string",
+                      "description": "Who made the last change (email, user name or onex-agent). Missing on older tickets."
+                    },
+                    "resolver": {
+                      "type": "string",
+                      "description": "Resolver email or an empty string."
+                    },
+                    "resolverNote": {
+                      "type": "string"
+                    },
+                    "aiSuggestion": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "description": "manual, seed or agent."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Client used to create the ticket: web, quick, onex or unknown. Missing on older tickets."
+                    },
+                    "updatedChannel": {
+                      "type": "string",
+                      "description": "Client used for the last change."
+                    },
+                    "isOverdue": {
+                      "type": "boolean",
+                      "description": "True when status is not done and dueAt has passed."
+                    }
+                  },
+                  "required": [
+                    "ticketId",
+                    "title",
+                    "description",
+                    "category",
+                    "priority",
+                    "status",
+                    "createdAt",
+                    "updatedAt",
+                    "dueAt",
+                    "createdBy",
+                    "resolver",
+                    "resolverNote",
+                    "aiSuggestion",
+                    "source",
+                    "isOverdue"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. Body: {\"error\": code, \"field\": name}, codes INVALID_JSON, REQUIRED, TOO_LONG, INVALID_ENUM, INVALID_EMAIL, INVALID_LIMIT, UNKNOWN_FIELD, EMPTY_PATCH."
+          },
+          "401": {
+            "description": "The Gateway token was rejected (UNAUTHORIZED)."
+          }
+        }
+      }
+    },
+    "/tickets/{id}": {
+      "get": {
+        "operationId": "getTicket",
+        "summary": "Get one ticket",
+        "description": "Returns one ticket with the computed isOverdue flag.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ticket ID, for example TK-000003.",
+            "schema": {
+              "type": "string",
+              "pattern": "^TK-[0-9]{6,}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The ticket.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ticketId": {
+                      "type": "string",
+                      "description": "TK- plus a zero-padded sequence."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "technical",
+                        "business",
+                        "account",
+                        "leave",
+                        "device"
+                      ]
+                    },
+                    "priority": {
+                      "type": "string",
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "open",
+                        "in-progress",
+                        "done"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "dueAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Response deadline from priority and createdAt."
+                    },
+                    "resolvedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Present only while status is done."
+                    },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "Creator email, or onex-agent for tickets created by OneX Agent."
+                    },
+                    "updatedBy": {
+                      "type": "string",
+                      "description": "Who made the last change (email, user name or onex-agent). Missing on older tickets."
+                    },
+                    "resolver": {
+                      "type": "string",
+                      "description": "Resolver email or an empty string."
+                    },
+                    "resolverNote": {
+                      "type": "string"
+                    },
+                    "aiSuggestion": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "description": "manual, seed or agent."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Client used to create the ticket: web, quick, onex or unknown. Missing on older tickets."
+                    },
+                    "updatedChannel": {
+                      "type": "string",
+                      "description": "Client used for the last change."
+                    },
+                    "isOverdue": {
+                      "type": "boolean",
+                      "description": "True when status is not done and dueAt has passed."
+                    }
+                  },
+                  "required": [
+                    "ticketId",
+                    "title",
+                    "description",
+                    "category",
+                    "priority",
+                    "status",
+                    "createdAt",
+                    "updatedAt",
+                    "dueAt",
+                    "createdBy",
+                    "resolver",
+                    "resolverNote",
+                    "aiSuggestion",
+                    "source",
+                    "isOverdue"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The Gateway token was rejected (UNAUTHORIZED)."
+          },
+          "404": {
+            "description": "No ticket with this ID (NOT_FOUND)."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateTicket",
+        "summary": "Update a ticket",
+        "description": "Changes only the fields sent: status, resolver, resolverNote, category, aiSuggestion. priority, title and description cannot be changed (UNKNOWN_FIELD). Moving to done sets resolvedAt. Only call this after the user confirmed a preview of the change.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Ticket ID, for example TK-000003.",
+            "schema": {
+              "type": "string",
+              "pattern": "^TK-[0-9]{6,}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "in-progress",
+                      "done"
+                    ]
+                  },
+                  "resolver": {
+                    "type": "string",
+                    "description": "Email of the person handling the ticket, or an empty string to unassign."
+                  },
+                  "resolverNote": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Vietnamese resolution note."
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "technical",
+                      "business",
+                      "account",
+                      "leave",
+                      "device"
+                    ]
+                  },
+                  "aiSuggestion": {
+                    "type": "string",
+                    "maxLength": 4000,
+                    "description": "AI classification suggestion kept for reviewers."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The ticket after the update.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ticketId": {
+                      "type": "string",
+                      "description": "TK- plus a zero-padded sequence."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "technical",
+                        "business",
+                        "account",
+                        "leave",
+                        "device"
+                      ]
+                    },
+                    "priority": {
+                      "type": "string",
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "open",
+                        "in-progress",
+                        "done"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "dueAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Response deadline from priority and createdAt."
+                    },
+                    "resolvedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Present only while status is done."
+                    },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "Creator email, or onex-agent for tickets created by OneX Agent."
+                    },
+                    "updatedBy": {
+                      "type": "string",
+                      "description": "Who made the last change (email, user name or onex-agent). Missing on older tickets."
+                    },
+                    "resolver": {
+                      "type": "string",
+                      "description": "Resolver email or an empty string."
+                    },
+                    "resolverNote": {
+                      "type": "string"
+                    },
+                    "aiSuggestion": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "description": "manual, seed or agent."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Client used to create the ticket: web, quick, onex or unknown. Missing on older tickets."
+                    },
+                    "updatedChannel": {
+                      "type": "string",
+                      "description": "Client used for the last change."
+                    },
+                    "isOverdue": {
+                      "type": "boolean",
+                      "description": "True when status is not done and dueAt has passed."
+                    }
+                  },
+                  "required": [
+                    "ticketId",
+                    "title",
+                    "description",
+                    "category",
+                    "priority",
+                    "status",
+                    "createdAt",
+                    "updatedAt",
+                    "dueAt",
+                    "createdBy",
+                    "resolver",
+                    "resolverNote",
+                    "aiSuggestion",
+                    "source",
+                    "isOverdue"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed. Body: {\"error\": code, \"field\": name}, codes INVALID_JSON, REQUIRED, TOO_LONG, INVALID_ENUM, INVALID_EMAIL, INVALID_LIMIT, UNKNOWN_FIELD, EMPTY_PATCH."
+          },
+          "401": {
+            "description": "The Gateway token was rejected (UNAUTHORIZED)."
+          },
+          "404": {
+            "description": "No ticket with this ID (NOT_FOUND)."
+          }
+        }
+      }
+    }
+  }
+}

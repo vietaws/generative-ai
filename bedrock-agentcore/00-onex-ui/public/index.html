@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OneX Agent</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/js/theme-init.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">OneX</span>
+      <div>
+        <h1>OneX Agent</h1>
+        <p class="subtitle">Trợ lý AI cho Ticket App</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <nav class="tabs" aria-label="Điều hướng">
+        <a href="/#chat" id="tab-chat">Trò chuyện</a>
+        <a href="/#config" id="tab-config">Cấu hình</a>
+      </nav>
+      <div id="auth-area" class="auth-area" hidden>
+        <span id="auth-email" class="muted"></span>
+        <button type="button" id="sign-in">Đăng nhập</button>
+        <button type="button" id="sign-out" class="secondary" hidden>Đăng xuất</button>
+      </div>
+      <label class="theme-picker">
+        <span class="sr-only">Giao diện</span>
+        <select id="theme" title="Giao diện">
+          <option value="system">◐ Theo hệ thống</option>
+          <option value="light">☀ Sáng</option>
+          <option value="dark">☾ Tối</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-chat" class="view" aria-labelledby="tab-chat">
+      <div class="session-bar">
+        <span>Phiên: <code id="session-id"></code></span>
+        <span id="endpoint-label" class="muted"></span>
+        <span id="user-label" class="muted"></span>
+        <button type="button" id="new-session" class="secondary">Phiên mới</button>
+      </div>
+      <div id="not-configured" class="notice" hidden>
+        Chưa cấu hình agent. Mở <a href="/#config">Cấu hình</a> và nhập Runtime ARN.
+      </div>
+      <div id="signed-out" class="notice" hidden>
+        Đăng nhập bằng tài khoản Ticket App để trò chuyện với OneX Agent.
+      </div>
+      <ol id="messages" class="messages" aria-live="polite"></ol>
+      <div id="suggestions" class="suggestions"></div>
+      <form id="chat-form" class="composer">
+        <label for="prompt" class="sr-only">Câu hỏi</label>
+        <textarea id="prompt" rows="2" maxlength="4000" placeholder="Hỏi OneX Agent về ticket… (Enter để gửi, Shift+Enter xuống dòng)"></textarea>
+        <button type="submit" id="send">Gửi</button>
+      </form>
+    </section>
+
+    <section id="view-config" class="view" aria-labelledby="tab-config" hidden>
+      <h2>Kết nối agent</h2>
+      <p class="muted">
+        Giao diện chỉ lưu thông tin cần để gọi agent (lưu trong trình duyệt).
+        Cấu hình của agent như model, Knowledge Base, Gateway, Memory nằm ở
+        SSM Parameter Store <code>/onex-agent/</code> phía AgentCore Runtime.
+      </p>
+      <form id="config-form" class="config-form" novalidate>
+        <label for="region">AWS Region</label>
+        <input id="region" name="region" autocomplete="off" spellcheck="false">
+        <p class="field-error" id="region-error"></p>
+
+        <label for="runtime-arn">AgentCore Runtime ARN</label>
+        <input id="runtime-arn" name="runtimeArn" autocomplete="off" spellcheck="false"
+               placeholder="arn:aws:bedrock-agentcore:ap-southeast-1:123456789012:runtime/onex_agent-XXXXXXXXXX">
+        <p class="hint">Lấy bằng <code>aws ssm get-parameter --name /onex-agent/runtime_arn</code>.
+          Dùng <code>http://localhost:8080</code> để gọi agent chạy cục bộ.</p>
+        <p class="field-error" id="runtime-arn-error"></p>
+
+        <div id="feature-memory" class="field-group" data-feature="memory" data-hide-feature="signIn" hidden>
+          <label for="user-name">Tên hiển thị</label>
+          <input id="user-name" name="userName" autocomplete="name" maxlength="64" placeholder="Viet Tran">
+          <p class="hint">OneX dùng tên này để ghi nhớ bạn giữa các phiên (AgentCore Memory).
+            Tên chưa được xác minh: ai nhập cùng tên sẽ thấy cùng ghi nhớ. Module 06 thay bằng đăng nhập.</p>
+          <p class="field-error" id="user-name-error"></p>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>Đăng nhập Ticket App (module 06+)</legend>
+          <p class="hint">Để trống với module 02–05. Bản OneX UI trên Amplify đã có sẵn hai giá trị này
+            (<code>/onex-config.json</code>).</p>
+          <label for="cognito-domain">Cognito domain</label>
+          <input id="cognito-domain" name="cognitoDomain" autocomplete="off" spellcheck="false"
+                 placeholder="https://ticket-demo-123456789012.auth.ap-southeast-1.amazoncognito.com">
+          <p class="field-error" id="cognito-domain-error"></p>
+          <label for="cognito-client-id">App client ID (onex-ui)</label>
+          <input id="cognito-client-id" name="cognitoClientId" autocomplete="off" spellcheck="false">
+          <p class="hint">Lấy bằng <code>aws cloudformation describe-stacks --stack-name ticket-demo</code>
+            (output <code>CognitoDomainUrl</code>, <code>OneXUiClientId</code>).</p>
+          <p class="field-error" id="cognito-client-id-error"></p>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Lưu</button>
+          <button type="button" id="test-connection" class="secondary">Kiểm tra kết nối</button>
+        </div>
+        <p id="config-status" class="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

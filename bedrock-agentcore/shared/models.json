@@ -1,0 +1,29 @@
+{
+  "description": "Fixed list of the models OneX Agent supports, edited by hand. Prices are USD per 1M tokens, on-demand, Global cross-Region inference, standard context tier, source Region ap-southeast-1, copied from the AWS Price List API on retrievedAt. A model that is not listed here still runs, but its price shows N/A.",
+  "retrievedAt": "2026-12-17",
+  "region": "ap-southeast-1",
+  "currency": "USD",
+  "defaultModelId": "global.amazon.ergo-1.0",
+  "models": {
+    "global.amazon.ergo-1.0": {
+      "name": "Amazon Ergo 1.0",
+      "iamModelPattern": "amazon.ergo-*",
+      "pricePer1M": { "input": 1.0, "output": 3.0, "cacheRead": 0.03, "cacheWrite": 1.25 }
+    },
+    "global.anthropic.claude-haiku-5-5": {
+      "name": "Claude Haiku 5.5",
+      "iamModelPattern": "anthropic.claude-*",
+      "pricePer1M": { "input": 0.1, "output": 0.5, "cacheRead": 0.01, "cacheWrite": 0.125 }
+    },
+    "global.anthropic.claude-sonnet-5-5": {
+      "name": "Claude Sonnet 5.5",
+      "iamModelPattern": "anthropic.claude-*",
+      "pricePer1M": { "input": 2.0, "output": 10.0, "cacheRead": 0.1, "cacheWrite": 2.5 }
+    },
+    "global.anthropic.claude-opus-5-5": {
+      "name": "Claude Opus 5.5",
+      "iamModelPattern": "anthropic.claude-*",
+      "pricePer1M": { "input": 4.0, "output": 20.0, "cacheRead": 0.2, "cacheWrite": 5.0 }
+    }
+  }
+}

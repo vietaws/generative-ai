@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+# The local browser tests (tests/test_browser.py, part 2) run the scripts against the real
+# legacy website in a local Chromium: `python -m playwright install chromium` once.

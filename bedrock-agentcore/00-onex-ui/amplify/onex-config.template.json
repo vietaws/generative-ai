@@ -1,0 +1,6 @@
+{
+  "region": "${REGION}",
+  "runtimeArn": "${RUNTIME_ARN}",
+  "cognitoDomain": "${COGNITO_DOMAIN}",
+  "cognitoClientId": "${ONEX_UI_CLIENT_ID}"
+}

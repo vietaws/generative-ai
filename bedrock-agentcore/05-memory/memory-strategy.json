@@ -1,0 +1,9 @@
+[
+  {
+    "semanticMemoryStrategy": {
+      "name": "OneXUserFacts",
+      "description": "Facts about each OneX user: responsibilities (ticket categories, systems, sites), contact details and preferences",
+      "namespaceTemplates": ["/users/{actorId}/facts/"]
+    }
+  }
+]

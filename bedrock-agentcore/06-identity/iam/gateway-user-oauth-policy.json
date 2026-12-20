@@ -1,0 +1,31 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WorkloadTokenForTheSignedInUser",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:GetWorkloadAccessTokenForJWT",
+      "Resource": [
+        "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:workload-identity-directory/default",
+        "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:workload-identity-directory/default/workload-identity/onex-agent-gateway-*"
+      ]
+    },
+    {
+      "Sid": "UserTicketAppTokenFromTheVault",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:GetResourceOauth2Token",
+      "Resource": [
+        "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:workload-identity-directory/default",
+        "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:workload-identity-directory/default/workload-identity/onex-agent-gateway-*",
+        "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:token-vault/default",
+        "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:token-vault/default/oauth2credentialprovider/onex-user-connector"
+      ]
+    },
+    {
+      "Sid": "UserConnectorClientSecret",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "${USER_CONNECTOR_SECRET_ARN}"
+    }
+  ]
+}

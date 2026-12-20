@@ -1,0 +1,10 @@
+# Context is bedrock-agentcore/; allow only what the image needs.
+*
+!05-memory/requirements.txt
+!05-memory/agent.py
+!05-memory/config.py
+!05-memory/gateway.py
+!05-memory/knowledge_base.py
+!05-memory/memory.py
+!shared/onex_usage.py
+!shared/models.json

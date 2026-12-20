@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListRuleDocuments",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${KB_BUCKET}",
+      "Condition": { "StringEquals": { "aws:ResourceAccount": "${ACCOUNT_ID}" } }
+    },
+    {
+      "Sid": "ReadRuleDocuments",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::${KB_BUCKET}/*",
+      "Condition": { "StringEquals": { "aws:ResourceAccount": "${ACCOUNT_ID}" } }
+    }
+  ]
+}

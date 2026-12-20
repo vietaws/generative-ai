@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+# Cedar engine for the local policy tests (tests/test_policy.py); not in the image
+cedarpy==4.12.2

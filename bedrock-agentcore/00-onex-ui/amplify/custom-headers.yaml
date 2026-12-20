@@ -1,0 +1,21 @@
+# Amplify Hosting response headers for the OneX UI (module 06).
+# Placeholders are filled by the deploy step in 06-identity/README.md:
+#   ${COGNITO_DOMAIN}  https://<prefix>.auth.<region>.amazoncognito.com (sign-in, token endpoint)
+#   ${REGION}          AgentCore Runtime endpoint Region
+# connect-src is the browser's allowlist: the page can call only its own
+# origin, the Ticket App's Cognito domain and the AgentCore Runtime endpoint.
+customHeaders:
+  - pattern: '**'
+    headers:
+      - key: Content-Security-Policy
+        value: "default-src 'self'; img-src 'self' data:; connect-src 'self' ${COGNITO_DOMAIN} https://bedrock-agentcore.${REGION}.amazonaws.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+      - key: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - key: X-Content-Type-Options
+        value: nosniff
+      - key: Referrer-Policy
+        value: no-referrer
+  - pattern: '/onex-config.json'
+    headers:
+      - key: Cache-Control
+        value: no-store

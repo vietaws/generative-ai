@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TlsOnly",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::${RECORDINGS_BUCKET}",
+        "arn:aws:s3:::${RECORDINGS_BUCKET}/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    },
+    {
+      "Sid": "RecordingsAreForAdminsOnly",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::${RECORDINGS_BUCKET}/recordings/*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:PrincipalArn": "${ADMIN_PRINCIPAL_ARN}"
+        }
+      }
+    }
+  ]
+}

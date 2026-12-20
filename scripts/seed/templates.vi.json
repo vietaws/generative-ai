@@ -1,0 +1,266 @@
+{
+  "slots": {
+    "product": [
+      "gạo ST25",
+      "cà phê Robusta",
+      "thanh long ruột đỏ",
+      "tôm đông lạnh",
+      "sữa tươi tiệt trùng",
+      "hạt điều",
+      "nước mắm",
+      "xoài cát Hòa Lộc"
+    ],
+    "location": [
+      "kho lạnh Bình Dương",
+      "nhà máy Long An",
+      "trang trại Đắk Lắk",
+      "xưởng đóng gói Cần Thơ",
+      "kho nguyên liệu Đồng Tháp",
+      "vùng trồng Tiền Giang"
+    ],
+    "equipment": [
+      "băng chuyền đóng gói",
+      "máy sấy lúa",
+      "máy hút chân không",
+      "cảm biến nhiệt độ kho lạnh",
+      "hệ thống tưới nhỏ giọt",
+      "máy chiết rót"
+    ],
+    "market": [
+      "Nhật Bản",
+      "Hàn Quốc",
+      "EU",
+      "Hoa Kỳ",
+      "Úc"
+    ],
+    "supplier": [
+      "Công ty Phân bón Bình Điền",
+      "Hợp tác xã Lúa Gạo Tân Hồng",
+      "Công ty Bao bì Sài Gòn"
+    ],
+    "department": [
+      "phòng QA/QC",
+      "phòng Kế hoạch",
+      "phòng Xuất nhập khẩu",
+      "phòng Kho vận",
+      "xưởng sản xuất"
+    ],
+    "system": [
+      "ERP",
+      "hệ thống quản lý kho (WMS)",
+      "phần mềm QC",
+      "phần mềm truy xuất nguồn gốc"
+    ],
+    "device": [
+      "máy đo độ ẩm hạt",
+      "máy tính bảng ghi nhật ký đồng ruộng",
+      "nhiệt kế cầm tay",
+      "bộ đồ bảo hộ",
+      "máy in nhãn mã vạch"
+    ]
+  },
+  "categories": {
+    "technical": [
+      {
+        "title": "Băng chuyền đóng gói tại {location} dừng giữa ca",
+        "description": "Băng chuyền đang đóng gói {product} dừng đột ngột và báo lỗi biến tần. Đề nghị kiểm tra trước ca sản xuất tiếp theo."
+      },
+      {
+        "title": "Cảm biến nhiệt độ {location} báo vượt ngưỡng",
+        "description": "Cảm biến ghi nhận nhiệt độ kho chứa {product} cao hơn mức cài đặt trong 20 phút. Cần kiểm tra chuỗi lạnh ngay."
+      },
+      {
+        "title": "Hệ thống tưới nhỏ giọt tại {location} mất áp",
+        "description": "Áp nước tại khu trồng {product} giảm mạnh, một số tuyến tưới không hoạt động. Đề nghị kiểm tra bơm và van lọc."
+      },
+      {
+        "title": "Máy sấy lúa tại {location} rung bất thường",
+        "description": "Máy sấy phát ra tiếng rung lớn khi xử lý mẻ {product}. Ca vận hành đã giảm tải và chờ kỹ thuật viên."
+      },
+      {
+        "title": "Máy hút chân không không đạt độ chân không cho lô {product}",
+        "description": "Máy hút chân không đóng gói {product} liên tục báo lỗi kín. Một số bao bì chưa đạt yêu cầu và cần kiểm tra gioăng máy."
+      },
+      {
+        "title": "Cảm biến độ ẩm {product} sai lệch sau hiệu chuẩn",
+        "description": "Số liệu cảm biến độ ẩm tại {location} chênh lệch so với thiết bị chuẩn. Cần đối chiếu lại trước khi nhập kho."
+      },
+      {
+        "title": "Kho lạnh {location} mất nhiệt độ bảo quản {product}",
+        "description": "Nhiệt độ kho lạnh tăng vượt giới hạn bảo quản {product}. Đề nghị chuyển hàng sang kho dự phòng và kiểm tra máy nén."
+      },
+      {
+        "title": "Máy chiết rót {product} báo lỗi servo",
+        "description": "Máy chiết rót tại {location} dừng do lỗi servo, ảnh hưởng tiến độ đóng gói {product}. Cần kiểm tra động cơ và bộ điều khiển."
+      }
+    ],
+    "business": [
+      {
+        "title": "Đơn hàng {product} cho thị trường {market} cần xác nhận tiến độ",
+        "description": "Khách hàng tại {market} yêu cầu xác nhận lịch giao {product}. Đề nghị {department} cập nhật số lượng và ngày xuất xưởng."
+      },
+      {
+        "title": "Lô {product} xuất {market} chờ chứng từ",
+        "description": "Lô hàng {product} đã đóng gói nhưng còn thiếu bộ chứng từ xuất khẩu. Đề nghị {department} hoàn thiện trước giờ giao nhận."
+      },
+      {
+        "title": "Nhà cung cấp {supplier} giao {product} chậm",
+        "description": "{supplier} thông báo giao {product} chậm hai ngày so với hợp đồng. Cần đánh giá ảnh hưởng đến kế hoạch sản xuất."
+      },
+      {
+        "title": "Hồ sơ VietGAP cho {product} sắp hết hạn",
+        "description": "Chứng nhận VietGAP của vùng nguyên liệu {product} tại {location} sắp hết hạn. Đề nghị chuẩn bị hồ sơ đánh giá lại."
+      },
+      {
+        "title": "Đánh giá HACCP tại {location} cần bổ sung",
+        "description": "Đợt đánh giá HACCP yêu cầu bổ sung nhật ký kiểm soát mối nguy cho {product}. Đề nghị {department} cập nhật tài liệu."
+      },
+      {
+        "title": "Yêu cầu chứng nhận xuất xứ cho lô {product} đi {market}",
+        "description": "Đơn vị nhập khẩu tại {market} yêu cầu chứng nhận xuất xứ cho lô {product}. Đề nghị kiểm tra mã HS và hồ sơ liên quan."
+      },
+      {
+        "title": "So sánh báo giá {product} từ {supplier}",
+        "description": "Cần so sánh báo giá mới của {supplier} với hợp đồng hiện tại trước khi đặt {product} cho quý tiếp theo."
+      },
+      {
+        "title": "Kế hoạch giao {product} cho {department} trong tuần",
+        "description": "Đề nghị {department} xác nhận lịch nhận {product} tại {location} để điều phối xe và nhân sự bốc xếp."
+      }
+    ],
+    "account": [
+      {
+        "title": "Cấp quyền ERP cho nhân viên mới tại {department}",
+        "description": "Nhân viên mới của {department} cần tài khoản ERP để nhập đơn hàng {product}. Đề nghị cấp vai trò theo đúng chức danh."
+      },
+      {
+        "title": "Khóa tài khoản WMS của nhân viên tại {location}",
+        "description": "Nhân viên tại {location} đã nghỉ việc. Đề nghị khóa tài khoản WMS và thu hồi quyền truy cập trước cuối ngày."
+      },
+      {
+        "title": "Phân quyền phần mềm QC cho {department}",
+        "description": "{department} cần quyền nhập kết quả kiểm tra {product} trên phần mềm QC nhưng không được phê duyệt kết quả."
+      },
+      {
+        "title": "Đặt lại mật khẩu ERP cho nhân viên {department}",
+        "description": "Nhân viên {department} không thể đăng nhập ERP sau khi đổi thiết bị. Đề nghị đặt lại mật khẩu và yêu cầu đổi ở lần đăng nhập đầu."
+      },
+      {
+        "title": "Cấp tài khoản truy xuất nguồn gốc cho lô {product}",
+        "description": "Đội phụ trách lô {product} cần tài khoản phần mềm truy xuất nguồn gốc để cập nhật dữ liệu từ {location}."
+      },
+      {
+        "title": "Thay đổi vai trò WMS tại {location}",
+        "description": "Nhân viên tại {location} chuyển sang phụ trách xuất hàng. Đề nghị điều chỉnh vai trò WMS và kiểm tra nhật ký thay đổi."
+      },
+      {
+        "title": "Mở khóa tài khoản QC sau nhiều lần nhập sai",
+        "description": "Tài khoản phần mềm QC của {department} bị khóa sau nhiều lần nhập sai mật khẩu. Đề nghị xác minh và mở khóa."
+      },
+      {
+        "title": "Rà soát quyền truy cập ERP của {department}",
+        "description": "Đề nghị rà soát danh sách tài khoản ERP của {department}, đặc biệt các quyền phê duyệt đơn hàng {product}."
+      }
+    ],
+    "leave": [
+      {
+        "title": "Đăng ký nghỉ phép năm cho nhân viên {department}",
+        "description": "Nhân viên {department} đăng ký nghỉ phép năm ba ngày. Đề nghị quản lý xác nhận và bố trí người bàn giao công việc."
+      },
+      {
+        "title": "Nghỉ ốm của nhân viên vận hành {location}",
+        "description": "Nhân viên vận hành tại {location} xin nghỉ ốm hai ngày theo giấy khám. Đề nghị điều chỉnh lịch ca và cập nhật công."
+      },
+      {
+        "title": "Nghỉ mùa thu hoạch tại {location}",
+        "description": "Nhân viên tại {location} đăng ký nghỉ theo chế độ mùa thu hoạch {product}. Đề nghị cân đối nhân sự trong tuần cao điểm."
+      },
+      {
+        "title": "Nghỉ thai sản cho nhân viên {department}",
+        "description": "Nhân viên {department} bắt đầu nghỉ thai sản theo hồ sơ đã nộp. Đề nghị hoàn tất bàn giao và cập nhật chế độ."
+      },
+      {
+        "title": "Điều phối ca khi nhân viên {department} nghỉ phép",
+        "description": "Ca sản xuất {product} thiếu một nhân sự do nghỉ phép năm. Đề nghị {department} bố trí người thay và xác nhận lịch."
+      },
+      {
+        "title": "Gia hạn nghỉ ốm có giấy tờ y tế",
+        "description": "Nhân viên tại {location} cần gia hạn nghỉ ốm thêm ba ngày. Hồ sơ y tế đã gửi cho {department} để xác nhận."
+      },
+      {
+        "title": "Nghỉ phép năm chuyển từ tháng trước",
+        "description": "Nhân viên {department} đề nghị sử dụng một ngày phép năm còn lại của tháng trước. Đề nghị xác nhận số dư phép."
+      },
+      {
+        "title": "Bố trí người thay trong mùa thu hoạch {product}",
+        "description": "Nhiều nhân viên tại {location} đăng ký nghỉ mùa thu hoạch {product}. Cần phương án tăng ca hoặc điều phối từ {department}."
+      }
+    ],
+    "device": [
+      {
+        "title": "Hiệu chuẩn máy đo độ ẩm cho {product}",
+        "description": "Máy đo độ ẩm tại {location} đã đến hạn hiệu chuẩn trước khi kiểm tra {product}. Đề nghị gửi thiết bị chuẩn và nhật ký đo."
+      },
+      {
+        "title": "Cấp máy tính bảng ghi nhật ký tại {location}",
+        "description": "{department} cần thêm máy tính bảng để ghi nhật ký đồng ruộng và truy xuất dữ liệu {product} tại {location}."
+      },
+      {
+        "title": "Thay bộ đồ bảo hộ cho {department}",
+        "description": "Bộ đồ bảo hộ của {department} đã rách sau ca vệ sinh kho {product}. Đề nghị cấp mới đúng kích cỡ trước ca tiếp theo."
+      },
+      {
+        "title": "Bảo trì máy in nhãn mã vạch tại {location}",
+        "description": "Máy in nhãn mã vạch cho {product} in nhòe và kẹt giấy. Đề nghị bảo trì hoặc cấp máy thay thế để không chậm đóng gói."
+      },
+      {
+        "title": "Cấp nhiệt kế cầm tay cho kho {product}",
+        "description": "Kho {product} tại {location} thiếu nhiệt kế cầm tay để đối chiếu cảm biến. Đề nghị cấp thiết bị đã hiệu chuẩn."
+      },
+      {
+        "title": "Thay pin máy đo độ ẩm tại {location}",
+        "description": "Máy đo độ ẩm dùng cho {product} hết pin giữa ca đo. Đề nghị cấp pin đúng loại và kiểm tra bộ sạc dự phòng."
+      },
+      {
+        "title": "Cấp dụng cụ kiểm tra chất lượng {product}",
+        "description": "{department} cần bổ sung dụng cụ lấy mẫu và kẹp đo để kiểm tra chất lượng {product} tại {location}."
+      },
+      {
+        "title": "Thu hồi máy tính bảng hỏng của {department}",
+        "description": "Máy tính bảng ghi nhật ký tại {location} bị vỡ màn hình. Đề nghị thu hồi, xóa dữ liệu và cấp thiết bị thay thế."
+      }
+    ]
+  },
+  "notes": {
+    "inProgress": [
+      "Đã cử kỹ thuật viên kiểm tra hiện trường và ghi nhận thông số.",
+      "Đang đối chiếu dữ liệu với ca trước, sẽ cập nhật sau khi có kết quả.",
+      "Đã liên hệ bộ phận phụ trách để xử lý trong ca hôm nay.",
+      "Tạm thời chuyển sang quy trình dự phòng để không ảnh hưởng sản xuất.",
+      "Đang chờ vật tư thay thế và đã thông báo tiến độ cho các bên liên quan."
+    ],
+    "done": [
+      "Đã xử lý và chạy thử ổn định, bàn giao lại cho ca vận hành.",
+      "Đã hoàn tất kiểm tra, cập nhật hồ sơ và xác nhận với người yêu cầu.",
+      "Đã thay thế linh kiện, kết quả kiểm tra sau xử lý đạt yêu cầu.",
+      "Đã phê duyệt và lưu đầy đủ chứng từ vào hồ sơ.",
+      "Đã bàn giao thiết bị, hướng dẫn sử dụng và đóng yêu cầu."
+    ]
+  },
+  "people": {
+    "requesters": [
+      "nguyen.van.an@demo.local",
+      "tran.thi.binh@demo.local",
+      "le.hoang.nam@demo.local",
+      "pham.thu.ha@demo.local",
+      "vo.minh.quan@demo.local"
+    ],
+    "resolvers": [
+      "tran.thi.binh@demo.local",
+      "nguyen.quoc.bao@demo.local",
+      "do.thanh.mai@demo.local",
+      "hoang.gia.huy@demo.local",
+      "ly.kim.ngan@demo.local"
+    ]
+  }
+}

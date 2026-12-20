@@ -1,0 +1,4 @@
+# Module 01 - a local agent: the Strands agent framework and the AWS SDK
+# (Strands uses boto3 to call the Bedrock model). Versions checked on PyPI.
+boto3==1.45.2
+strands-agents==1.70.0

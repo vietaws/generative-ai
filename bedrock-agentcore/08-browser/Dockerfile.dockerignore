@@ -1,0 +1,12 @@
+# Context is bedrock-agentcore/; allow only what the image needs.
+*
+!08-browser/requirements.txt
+!08-browser/agent.py
+!08-browser/browser.py
+!08-browser/config.py
+!08-browser/gateway.py
+!08-browser/identity.py
+!08-browser/knowledge_base.py
+!08-browser/memory.py
+!shared/onex_usage.py
+!shared/models.json

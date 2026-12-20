@@ -1,0 +1,6 @@
+# Module 02 - the module 01 agent plus the AgentCore Runtime SDK and the AWS
+# Distro for OpenTelemetry (traces for AgentCore Observability). Versions checked on PyPI.
+aws-opentelemetry-distro==0.24.0
+bedrock-agentcore==1.30.0
+boto3==1.45.2
+strands-agents==1.70.0

@@ -1,0 +1,11 @@
+# Module 08 - the module 07 pins + Playwright, which drives the AgentCore
+# Browser session over CDP (connect_over_cdp). No browser binaries are
+# installed in the image: Chrome runs in AgentCore Browser, not in the Runtime.
+# Versions checked on PyPI (2026-12-18).
+aws-opentelemetry-distro==0.24.0
+bedrock-agentcore==1.30.0
+boto3==1.45.2
+cryptography==51.0.1
+playwright==1.66.0
+PyJWT==2.15.1
+strands-agents==1.70.0

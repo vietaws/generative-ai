@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <title>Amazon Bedrock AgentCore component pricing in Singapore</title>
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Patrick+Hand&amp;display=swap');
+      text { white-space: pre; }
+      .t { font-family: 'Caveat', 'Patrick Hand', 'Comic Sans MS', 'Chalkboard SE', cursive; fill: #e8e6e3; }
+      .h { font-weight: 700; }
+      .m { font-family: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace; fill: #e8e6e3; }
+      .dim { fill: #9a9aa8; }
+      .ghost { fill: #7a7a88; text-decoration: line-through; }
+      .box { fill: #23232b; stroke: #8a8a99; stroke-width: 2; }
+      .sec { fill: none; stroke: #5a5a68; stroke-width: 2; }
+      .card { fill: #1b1b22; stroke: #c9c9d6; stroke-width: 2; }
+      .cell { fill: #2a2a33; stroke: #8a8a99; stroke-width: 1.8; }
+      .empty { fill: none; stroke: #6b6b78; stroke-width: 1.8; stroke-dasharray: 6 5; }
+      .badp { fill: #241619; stroke: #f87171; stroke-width: 2.5; }
+      .goodp { fill: #13241b; stroke: #4ade80; stroke-width: 2.5; }
+      .hl { fill: #12352f; stroke: #2dd4bf; stroke-width: 2; }
+      .info { fill: #1f2a3a; stroke: #38bdf8; stroke-width: 2; }
+      .ok { fill: #4ade80; } .bad { fill: #f87171; } .accent { fill: #38bdf8; } .warn { fill: #fde047; }
+    </style>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#16161c"/>
+  <text x="40" y="52" class="t h" font-size="40">AgentCore pricing</text>
+  <text x="1560" y="52" class="t dim" font-size="22" text-anchor="end">components · Singapore · 2/2</text>
+  <g filter="url(#rough)"><rect x="40" y="92" width="1520" height="104" rx="10" class="info" /></g>
+  <text x="60" y="121" class="t h accent" font-size="16">USD · on-demand · ap-southeast-1</text>
+  <text x="60" y="156" class="m" font-size="19">AgentCore meters only</text>
+  <text x="1540" y="156" class="t dim" font-size="16" text-anchor="end">non-AgentCore meters excluded</text>
+  <text x="60" y="182" class="t dim" font-size="15">Illustrative session · list prices checked 2026-12-18</text>
+  <g filter="url(#rough)"><rect x="40" y="220" width="350" height="380" rx="10" class="box" /></g>
+  <text x="58" y="252" class="t h accent" font-size="23">① Illustrative session</text>
+  <text x="60" y="284" class="t" font-size="18">one Runtime session</text>
+  <text x="60" y="330" class="t" font-size="16">Runtime lifetime</text>
+  <text x="370" y="330" class="m" font-size="16" text-anchor="end">600 s</text>
+  <line x1="60" y1="342" x2="370" y2="342" stroke="#3a3a46" stroke-width="1"/>
+  <text x="60" y="372" class="t" font-size="16">Active CPU</text>
+  <text x="370" y="372" class="m" font-size="16" text-anchor="end">60 s × 1 vCPU</text>
+  <line x1="60" y1="384" x2="370" y2="384" stroke="#3a3a46" stroke-width="1"/>
+  <text x="60" y="414" class="t" font-size="16">Billed memory</text>
+  <text x="370" y="414" class="m" font-size="16" text-anchor="end">600 s × 1 GB</text>
+  <line x1="60" y1="426" x2="370" y2="426" stroke="#3a3a46" stroke-width="1"/>
+  <text x="60" y="456" class="t" font-size="16">Gateway InvokeTool</text>
+  <text x="370" y="456" class="m" font-size="16" text-anchor="end">1 call</text>
+  <line x1="60" y1="468" x2="370" y2="468" stroke="#3a3a46" stroke-width="1"/>
+  <text x="60" y="498" class="t" font-size="16">Policy authorization</text>
+  <text x="370" y="498" class="m" font-size="16" text-anchor="end">1 request</text>
+  <line x1="60" y1="510" x2="370" y2="510" stroke="#3a3a46" stroke-width="1"/>
+  <text x="60" y="540" class="t" font-size="16">Identity</text>
+  <text x="370" y="540" class="m" font-size="16" text-anchor="end">$0 via Runtime</text>
+  <text x="60" y="566" class="t dim" font-size="14">not measured OneX telemetry</text>
+  <g filter="url(#rough)"><rect x="420" y="220" width="700" height="380" rx="10" class="box" /></g>
+  <text x="438" y="252" class="t h accent" font-size="23">② Session arithmetic</text>
+  <text x="440" y="288" class="t h" font-size="18">Runtime CPU</text>
+  <text x="440" y="317" class="m" font-size="15">60 s ÷ 3600 × $0.1276</text>
+  <text x="1095" y="300" class="m" font-size="16" text-anchor="end">$0.0021267</text>
+  <line x1="440" y1="333" x2="1095" y2="333" stroke="#3a3a46" stroke-width="1"/>
+  <text x="440" y="350" class="t h" font-size="18">Runtime memory</text>
+  <text x="440" y="379" class="m" font-size="15">600 s ÷ 3600 × $0.0169</text>
+  <text x="1095" y="362" class="m" font-size="16" text-anchor="end">$0.0028167</text>
+  <line x1="440" y1="395" x2="1095" y2="395" stroke="#3a3a46" stroke-width="1"/>
+  <text x="440" y="412" class="t h" font-size="18">Gateway InvokeTool</text>
+  <text x="440" y="441" class="m" font-size="15">1 × $0.000005</text>
+  <text x="1095" y="424" class="m" font-size="16" text-anchor="end">$0.0000050</text>
+  <line x1="440" y1="457" x2="1095" y2="457" stroke="#3a3a46" stroke-width="1"/>
+  <text x="440" y="474" class="t h" font-size="18">Policy authorization</text>
+  <text x="440" y="503" class="m" font-size="15">1 × $0.000025</text>
+  <text x="1095" y="486" class="m" font-size="16" text-anchor="end">$0.0000250</text>
+  <line x1="440" y1="519" x2="1095" y2="519" stroke="#3a3a46" stroke-width="1"/>
+  <text x="440" y="536" class="t h" font-size="18">Identity via Runtime / Gateway</text>
+  <text x="440" y="565" class="m" font-size="15">included</text>
+  <text x="1095" y="548" class="m" font-size="16" text-anchor="end">$0</text>
+  <g filter="url(#rough)"><rect x="1150" y="220" width="410" height="380" rx="10" class="goodp" /></g>
+  <text x="1168" y="252" class="t h accent" font-size="23">✓ AgentCore subtotal</text>
+  <text x="1170" y="323" class="m" font-size="34">$0.0049733</text>
+  <text x="1170" y="358" class="t" font-size="18">per session</text>
+  <line x1="1170" y1="385" x2="1535" y2="385" stroke="#3a3a46" stroke-width="1"/>
+  <text x="1170" y="445" class="m" font-size="30">$4.9733</text>
+  <text x="1170" y="480" class="t" font-size="18">per 1,000 sessions</text>
+  <text x="1170" y="529" class="t h ok" font-size="22">rounded: $4.97</text>
+  <text x="1170" y="566" class="t dim" font-size="15">USD · Singapore</text>
+  <g filter="url(#rough)"><rect x="40" y="630" width="1520" height="270" rx="10" class="box" /></g>
+  <text x="58" y="662" class="t h accent" font-size="23">③ Other AgentCore meters · not in the base total</text>
+  <text x="58" y="692" class="t dim" font-size="15">Component</text>
+  <text x="290" y="692" class="t dim" font-size="15">Meter</text>
+  <text x="650" y="692" class="t dim" font-size="15">Rate</text>
+  <text x="1050" y="692" class="t dim" font-size="15">Important rule</text>
+  <text x="58" y="722" class="t" font-size="15">Memory</text>
+  <text x="290" y="722" class="t" font-size="15">short-term ingest</text>
+  <text x="650" y="722" class="m" font-size="15">$1.00 / GB</text>
+  <text x="1050" y="722" class="t" font-size="15">12 KB min · 64 KB max per event</text>
+  <text x="58" y="750" class="t" font-size="15">Memory</text>
+  <text x="290" y="750" class="t" font-size="15">short-term retrieval</text>
+  <text x="650" y="750" class="m" font-size="15">$0.20 / GB</text>
+  <text x="1050" y="750" class="t" font-size="15">same 12 KB min per event</text>
+  <text x="58" y="778" class="t" font-size="15">Memory</text>
+  <text x="290" y="778" class="t" font-size="15">long-term retrieval</text>
+  <text x="650" y="778" class="m" font-size="15">$0.0005 / request</text>
+  <text x="1050" y="778" class="t" font-size="15">built-in storage $0.75 / 1,000 / month</text>
+  <text x="58" y="806" class="t" font-size="15">Browser</text>
+  <text x="290" y="806" class="t" font-size="15">CPU + memory</text>
+  <text x="650" y="806" class="m" font-size="15">$0.0895 / vCPU-h + $0.00945 / GB-h</text>
+  <text x="1050" y="806" class="t" font-size="15">per-second · 128 MB minimum</text>
+  <text x="58" y="834" class="t" font-size="15">Gateway</text>
+  <text x="290" y="834" class="t" font-size="15">Search API</text>
+  <text x="650" y="834" class="m" font-size="15">$0.000025 / invocation</text>
+  <text x="1050" y="834" class="t" font-size="15">tool index $0.0002 / tool-month</text>
+  <text x="58" y="862" class="t" font-size="15">Observability</text>
+  <text x="290" y="862" class="t" font-size="15">traces + telemetry</text>
+  <text x="650" y="862" class="m" font-size="15">CloudWatch rates</text>
+  <text x="1050" y="862" class="t" font-size="15">metrics and standard logs may add charges</text>
+  <text x="58" y="886" class="t dim" font-size="15">Prices checked 2026-12-18 · no free tier, discounts or credits · Runtime snapshot/build/storage excluded</text>
+  <line x1="40" y1="968" x2="1560" y2="968" stroke="#3a3a46" stroke-width="1.5"/>
+  <text x="40" y="990" class="t dim" font-size="19">OneX on AgentCore · 2/2 pricing · illustrative usage, USD</text>
+  <text x="1560" y="990" class="t accent" font-size="22" text-anchor="end">https://viet.vn</text>
+</svg>

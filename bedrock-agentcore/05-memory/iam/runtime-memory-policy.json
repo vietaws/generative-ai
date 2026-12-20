@@ -1,0 +1,31 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OneXMemoryShortTerm",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:CreateEvent",
+        "bedrock-agentcore:ListEvents"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:memory/${MEMORY_ID}"
+    },
+    {
+      "Sid": "OneXMemoryLongTerm",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:RetrieveMemoryRecords",
+      "Resource": "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:memory/${MEMORY_ID}",
+      "Condition": {
+        "StringLike": {
+          "bedrock-agentcore:namespacePath": "/users/*/facts/"
+        }
+      }
+    },
+    {
+      "Sid": "OneXMemoryPing",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:GetMemory",
+      "Resource": "arn:aws:bedrock-agentcore:${REGION}:${ACCOUNT_ID}:memory/${MEMORY_ID}"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <title>OneX Agent on Amazon Bedrock AgentCore: feature map</title>
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Patrick+Hand&amp;display=swap');
+      text { white-space: pre; }
+      .t { font-family: 'Caveat', 'Patrick Hand', 'Comic Sans MS', 'Chalkboard SE', cursive; fill: #e8e6e3; }
+      .h { font-weight: 700; }
+      .m { font-family: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace; fill: #e8e6e3; }
+      .dim { fill: #9a9aa8; }
+      .ghost { fill: #7a7a88; text-decoration: line-through; }
+      .box { fill: #23232b; stroke: #8a8a99; stroke-width: 2; }
+      .sec { fill: none; stroke: #5a5a68; stroke-width: 2; }
+      .card { fill: #1b1b22; stroke: #c9c9d6; stroke-width: 2; }
+      .cell { fill: #2a2a33; stroke: #8a8a99; stroke-width: 1.8; }
+      .empty { fill: none; stroke: #6b6b78; stroke-width: 1.8; stroke-dasharray: 6 5; }
+      .badp { fill: #241619; stroke: #f87171; stroke-width: 2.5; }
+      .goodp { fill: #13241b; stroke: #4ade80; stroke-width: 2.5; }
+      .hl { fill: #12352f; stroke: #2dd4bf; stroke-width: 2; }
+      .info { fill: #1f2a3a; stroke: #38bdf8; stroke-width: 2; }
+      .ok { fill: #4ade80; } .bad { fill: #f87171; } .accent { fill: #38bdf8; } .warn { fill: #fde047; }
+    </style>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.0"/>
+    </filter>
+    <marker id="arr-38bdf8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker>
+    <marker id="arr-c9c9d6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9c9d6"/></marker>
+    <marker id="arr-fb923c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#16161c"/>
+  <text x="40" y="52" class="t h" font-size="40">Amazon Bedrock AgentCore</text>
+  <text x="1560" y="52" class="t dim" font-size="22" text-anchor="end">OneX Agent · feature map · 1/2</text>
+  <g filter="url(#rough)"><rect x="40" y="92" width="1520" height="104" rx="10" class="info" /></g>
+  <text x="60" y="121" class="t h accent" font-size="16">End state · module 08</text>
+  <text x="60" y="156" class="m" font-size="18">Tạo ticket: cảm biến kho lạnh Bình Dương vượt ngưỡng</text>
+  <text x="1540" y="156" class="t dim" font-size="16" text-anchor="end">Singapore · ap-southeast-1</text>
+  <text x="60" y="182" class="t dim" font-size="15">One request, showing where each AgentCore feature sits</text>
+  <g filter="url(#rough)"><rect x="40" y="220" width="230" height="180" rx="10" class="box" /></g>
+  <text x="58" y="252" class="t h accent" font-size="23">① User</text>
+  <text x="60" y="284" class="t h" font-size="22">Viet Tran</text>
+  <text x="60" y="318" class="m" font-size="15">hello@viet.vn</text>
+  <text x="60" y="352" class="t dim" font-size="16">browser</text>
+  <g filter="url(#rough)"><rect x="40" y="425" width="230" height="235" rx="10" class="box" /></g>
+  <text x="58" y="457" class="t h accent" font-size="23">OneX UI</text>
+  <text x="60" y="490" class="t" font-size="18">Amplify Hosting</text>
+  <text x="60" y="524" class="m" font-size="14">Cognito code + PKCE</text>
+  <text x="60" y="558" class="m" font-size="14">Bearer user token</text>
+  <text x="60" y="596" class="t dim" font-size="16">Vietnamese chat</text>
+  <text x="60" y="630" class="t" font-size="16">✓ one UI for all modules</text>
+  <path d="M 155 400 L 155 425" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-38bdf8)"/>
+  <path d="M 270 545 L 290 545 L 290 350 L 310 350" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-38bdf8)"/>
+  <g filter="url(#rough)"><rect x="310" y="220" width="570" height="255" rx="10" class="box" /></g>
+  <text x="328" y="252" class="t h accent" font-size="23">② AgentCore Runtime</text>
+  <text x="330" y="284" class="m" font-size="20">onex_agent</text>
+  <text x="330" y="318" class="t" font-size="18">Strands agent · ARM64</text>
+  <g filter="url(#rough)"><rect x="330" y="340" width="530" height="110" rx="7" class="cell" /></g>
+  <text x="350" y="373" class="t h" font-size="20">microVM per session</text>
+  <text x="350" y="406" class="t" font-size="16">isolated CPU · memory · filesystem</text>
+  <text x="350" y="434" class="t dim" font-size="15">inbound JWT · up to 8 hours</text>
+  <g filter="url(#rough)"><rect x="930" y="220" width="300" height="435" rx="10" class="box" /></g>
+  <text x="948" y="252" class="t h accent" font-size="23">③ Gateway</text>
+  <g filter="url(#rough)"><rect x="950" y="275" width="260" height="105" rx="8" class="info" /></g>
+  <text x="965" y="307" class="t h accent" font-size="18">AgentCore Gateway</text>
+  <text x="965" y="338" class="m" font-size="14">TicketApi target</text>
+  <text x="965" y="365" class="t" font-size="15">MCP-compatible tools</text>
+  <g filter="url(#rough)"><rect x="950" y="405" width="260" height="115" rx="8" class="box" /></g>
+  <text x="965" y="437" class="t h warn" font-size="18">Policy · Cedar</text>
+  <text x="965" y="468" class="m" font-size="14">ENFORCE mode</text>
+  <text x="965" y="496" class="t" font-size="15">checks every tool call</text>
+  <g filter="url(#rough)"><rect x="950" y="540" width="260" height="95" rx="8" class="box" /></g>
+  <text x="965" y="571" class="t h" font-size="18">Identity</text>
+  <text x="965" y="602" class="m" font-size="14">user token + OAuth</text>
+  <text x="965" y="626" class="t" font-size="15">per-user credential</text>
+  <g filter="url(#rough)"><rect x="1280" y="220" width="280" height="435" rx="10" class="box" /></g>
+  <text x="1298" y="252" class="t h accent" font-size="23">Legacy Ticket App</text>
+  <g filter="url(#rough)"><rect x="1300" y="275" width="240" height="150" rx="7" class="cell" /></g>
+  <text x="1315" y="307" class="t h" font-size="20">Ticket API</text>
+  <text x="1315" y="340" class="t" font-size="16">API Gateway HTTP API</text>
+  <text x="1315" y="374" class="m" font-size="14">Lambda → DynamoDB</text>
+  <text x="1315" y="403" class="t dim" font-size="15">source / channel</text>
+  <g filter="url(#rough)"><rect x="1300" y="450" width="240" height="170" rx="7" class="cell" /></g>
+  <text x="1315" y="482" class="t h" font-size="20">Legacy web app</text>
+  <text x="1315" y="516" class="t" font-size="16">Vietnamese UI</text>
+  <text x="1315" y="549" class="t" font-size="16">signed in as Viet</text>
+  <text x="1315" y="591" class="t dim" font-size="14">Quick also uses the API</text>
+  <path d="M 880 350 L 930 350" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-38bdf8)"/>
+  <text x="905" y="330" class="t dim" font-size="13" text-anchor="middle">tools</text>
+  <path d="M 1230 350 L 1280 350" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-38bdf8)"/>
+  <text x="1255" y="330" class="t dim" font-size="13" text-anchor="middle">HTTPS</text>
+  <g filter="url(#rough)"><rect x="310" y="510" width="180" height="155" rx="9" class="card" /></g>
+  <text x="324" y="541" class="t h" font-size="20">Memory</text>
+  <text x="324" y="573" class="m" font-size="14">short-term</text>
+  <text x="324" y="603" class="t" font-size="15">this session</text>
+  <text x="324" y="633" class="m" font-size="14">long-term</text>
+  <text x="324" y="663" class="t" font-size="15">across sessions</text>
+  <g filter="url(#rough)"><rect x="505" y="510" width="180" height="155" rx="9" class="card" /></g>
+  <text x="519" y="541" class="t h" font-size="20">Browser</text>
+  <text x="519" y="573" class="t" font-size="15">isolated session</text>
+  <text x="519" y="603" class="t" font-size="15">Live View</text>
+  <text x="519" y="633" class="t" font-size="15">record + replay</text>
+  <g filter="url(#rough)"><rect x="700" y="510" width="180" height="155" rx="9" class="card" /></g>
+  <text x="714" y="541" class="t h" font-size="18">Knowledge Base</text>
+  <text x="714" y="573" class="t dim" font-size="13">outside AgentCore</text>
+  <text x="714" y="603" class="t" font-size="15">Vietnamese rules</text>
+  <text x="714" y="633" class="t" font-size="15">Retrieve + citations</text>
+  <path d="M 400 475 L 400 510" fill="none" stroke="#c9c9d6" stroke-width="3" marker-end="url(#arr-c9c9d6)"/>
+  <path d="M 595 475 L 595 510" fill="none" stroke="#c9c9d6" stroke-width="3" marker-end="url(#arr-c9c9d6)"/>
+  <path d="M 790 475 L 790 510" fill="none" stroke="#c9c9d6" stroke-width="3" marker-end="url(#arr-c9c9d6)"/>
+  <path d="M 595 665 L 595 682 L 1420 682 L 1420 620" fill="none" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-fb923c)"/>
+  <text x="1000" y="676" class="t dim" font-size="14" text-anchor="middle">web actions</text>
+  <g filter="url(#rough)"><rect x="40" y="710" width="940" height="200" rx="10" class="box" /></g>
+  <text x="58" y="742" class="t h accent" font-size="23">④ AgentCore Observability</text>
+  <text x="60" y="777" class="t" font-size="18">Runtime · Gateway · Memory · Browser</text>
+  <text x="60" y="817" class="m" font-size="16">OpenTelemetry</text>
+  <path d="M 205 811 L 265 811" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-38bdf8)"/>
+  <text x="285" y="817" class="m" font-size="16">CloudWatch</text>
+  <text x="475" y="817" class="t" font-size="16">traces · metrics · logs</text>
+  <text x="60" y="855" class="m" font-size="15">session → trace → span</text>
+  <text x="60" y="886" class="t dim" font-size="15">cost is an estimate, not invoice reconciliation</text>
+  <g filter="url(#rough)"><rect x="1005" y="710" width="555" height="200" rx="10" class="goodp" /></g>
+  <text x="1023" y="742" class="t h accent" font-size="23">✓ Ticket App result</text>
+  <text x="1025" y="778" class="m" font-size="20">TK-0000MM · Cao</text>
+  <text x="1025" y="816" class="m" font-size="15">createdBy = hello@viet.vn</text>
+  <text x="1025" y="849" class="m" font-size="15">source = agent · channel = onex</text>
+  <text x="1025" y="886" class="t dim" font-size="14">illustrative ticket ID and result</text>
+  <line x1="40" y1="968" x2="1560" y2="968" stroke="#3a3a46" stroke-width="1.5"/>
+  <text x="40" y="990" class="t dim" font-size="19">OneX on AgentCore · 1/2 features · sample data is illustrative</text>
+  <text x="1560" y="990" class="t accent" font-size="22" text-anchor="end">https://viet.vn</text>
+</svg>

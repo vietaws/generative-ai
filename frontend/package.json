@@ -1,0 +1,14 @@
+{
+  "name": "ticket-demo-frontend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "fast-check": "4.11.0"
+  }
+}

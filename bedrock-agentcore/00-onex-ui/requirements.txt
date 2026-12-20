@@ -1,0 +1,2 @@
+# OneX UI local dev server (dev_server.py). Versions checked on PyPI.
+boto3==1.45.2

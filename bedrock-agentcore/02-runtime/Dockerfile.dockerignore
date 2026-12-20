@@ -1,0 +1,8 @@
+# Context is bedrock-agentcore/; allow only what the image needs.
+*
+!02-runtime/requirements.txt
+!02-runtime/agent.py
+!02-runtime/config.py
+!02-runtime/tickets.py
+!shared/onex_usage.py
+!shared/models.json
